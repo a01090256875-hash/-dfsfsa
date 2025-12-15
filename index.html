@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>하트 회전 이미지</title>
+    <style>
+        body {
+            margin: 0;
+            background: #ffeef2;
+            overflow: hidden;
+        }
+
+        img {
+            position: absolute;
+            width: 300px;   /* ★ 이미지 크기 크게 */
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<img src="a.jpg" id="left">
+<img src="b.jpg" id="right">
+
+<script>
+    const leftImg = document.getElementById("left");
+    const rightImg = document.getElementById("right");
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2 + 50;
+    const scale = 12;   // 하트 크기
+    let t = 0;
+
+    function heart(t) {
+        // 하트 곡선 공식
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t)
+                  - 5 * Math.cos(2 * t)
+                  - 2 * Math.cos(3 * t)
+                  - Math.cos(4 * t));
+        return { x, y };
+    }
+
+    function animate() {
+        // 왼쪽 반 하트
+        const p1 = heart(t);
+        leftImg.style.left = centerX + p1.x * scale - 220 + "px";
+        leftImg.style.top  = centerY + p1.y * scale - 100 + "px";
+
+        // 오른쪽 반 하트 (위상 반전)
+        const p2 = heart(t + Math.PI);
+        rightImg.style.left = centerX + p2.x * scale + 20 + "px";
+        rightImg.style.top  = centerY + p2.y * scale - 100 + "px";
+
+        t += 0.03;
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
